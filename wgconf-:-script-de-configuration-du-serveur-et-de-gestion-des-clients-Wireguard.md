@@ -1,5 +1,3 @@
-# wgconf : Gestion serveur et clients Wireguard
-
 Ce script bash a pour objet de configurer et de gérer les clients Wireguard sur un serveur Linux.
 
 Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
