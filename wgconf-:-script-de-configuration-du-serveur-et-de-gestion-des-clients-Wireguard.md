@@ -170,6 +170,8 @@ Pour envoyer les fichiers de configuration, taper :
 ```Shell
 sudo ./wgconf sendconf nom_du_client email@mail.fr
 ```
+Le fichier nom_du_client.conf et le qrcode nom_du_client.jpg sont envoyés en pièces jointes à l'adresse mail spécifiée.
+
 
 ## Redémarrage du serveur Wireguard
 On peut redémarrer le serveur en tapant :
