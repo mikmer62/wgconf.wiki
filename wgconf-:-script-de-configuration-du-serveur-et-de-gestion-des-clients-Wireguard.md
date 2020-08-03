@@ -164,7 +164,7 @@ sudo ./wgconf showqrcode nom_du_client
 ```
 
 ## Envoi des fichiers de configuration client par mail
-Cette option nécessite que mutt soit installé et configuré.
+Cette option nécessite que le package `mutt` soit installé et configuré.
 
 Pour envoyer les fichiers de configuration, taper :
 ```Shell
