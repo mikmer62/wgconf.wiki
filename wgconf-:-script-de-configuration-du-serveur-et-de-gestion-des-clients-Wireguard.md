@@ -67,15 +67,17 @@ USAGE
     wgconf <option> [<byip>] [nom_du_client]
     Le nom du client  ne doit pas contenir d'espace
 OPTIONS
-    init                        : Initialise les paramètres du serveur VPN
-    addcli nom_du_client        : Ajoute le client nom_du_client
-    delcli nom_du_client        : Supprime le client nom_du_client
-    listcli                     : Affiche la liste des clients
-    listcli byip                : Affiche la liste des clients triée par IP VPN
-    listkeys                    : Affiche la liste des clé publiques et privées
-    showcli nom_du_client       : Affiche le fichier de configuration du client
-    showqrcode nom_du_client    : Affiche le qrcode du client
-    raz                         : Supprime tous les clients et la configuration
+    init                          : Initialise les paramètres du serveur VPN
+    addcli nom_du_client          : Ajoute le client nom_du_client
+    delcli nom_du_client          : Supprime le client nom_du_client
+    listcli                       : Affiche la liste des clients
+    listcli byip                  : Affiche la liste des clients triée par IP VPN
+    listkeys                      : Affiche la liste des clé publiques et privées
+    showcli nom_du_client         : Affiche le fichier de configuration du client
+    showqrcode nom_du_client      : Affiche le qrcode du client
+    sendconf nom_du_client email  : Envoie les fichiers de configuration à l'adresse email
+    restart                       : Redémarre le serveur Wireguard
+    raz                           : Supprime tous les clients et la configuration
 ```
 
 ## Initialisation
@@ -160,6 +162,24 @@ Il est possible de l’afficher à l’écran en tapant :
 ```Shell
 sudo ./wgconf showqrcode nom_du_client
 ```
+
+## Envoi des fichiers de configuration client par mail
+Cette option nécessite que mutt soit installé et configuré.
+
+Pour envoyer les fichiers de configuration, taper :
+```Shell
+sudo ./wgconf sendconf nom_du_client email@mail.fr
+```
+
+## Redémarrage du serveur Wireguard
+On peut redémarrer le serveur en tapant :
+```Shell
+sudo./wgconf restart
+```
+
+Cette option est toutefois superflue : le redémarrage du serveur est inclus dans les options `addcli` et `delcli`.
+
+
 ## Suppression de la configuration complète
 wgconf permet enfin de supprimer tous les fichiers de configuration et d’arrêter le serveur Wireguard avec la commande :
 ```Shell
