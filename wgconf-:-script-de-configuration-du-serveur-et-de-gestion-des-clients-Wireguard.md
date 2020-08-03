@@ -181,7 +181,7 @@ Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
 ## A faire
 
 - [ ] Support IPv6
-- [ ] Gestion iptables pour autres versions Linux
+- [ ] Vérification avec firewall
 
 ## Auteur
 Michel MERCIER
