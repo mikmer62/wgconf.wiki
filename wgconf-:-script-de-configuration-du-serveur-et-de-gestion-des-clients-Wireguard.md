@@ -2,6 +2,7 @@
 
 Ce script bash a pour objet de configurer et de gérer les clients Wireguard sur un serveur Linux.
 
+Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
 
 ## Pré-requis
 Il faut :
@@ -167,6 +168,9 @@ wgconf permet enfin de supprimer tous les fichiers de configuration et d’arrê
 sudo ./wgconf raz
 ```
 Cette commande supprime définitivement le fichier de paramètres système et tous les fichiers clients. Elle arrête également Wireguard.
+
+## Source du script
+Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
 
 ## Compatibilité
 
