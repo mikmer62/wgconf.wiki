@@ -9,22 +9,6 @@ Il faut :
 - avoir une adresse IPv4 fixe
 - avoir un accès root ou un utilisateur avec privilège sudo
 
-#### Accès root
-Si on dispose d’un accès root, cela évite les commandes `sudo …`.
-
-La commande `sudo ./wgconf` utilisée ci-après peut être simplement remplacée par wgconf si on ajoute /etc/wireguard dans la variable PATH :
-
-Ajout temporaire :
-```Shell
-export PATH=$PATH:/etc/wireguard
-```
-Ajout définitif :
-```Shell
-# Aller dans le répertoire d'accueil :
-cd
-# puis ajouter à la fin du fichier .bashrc :
-export PATH=$PATH:/etc/wireguard
-```
 Le script n'a été testé que sous Ubuntu 20.04, mais devrait pouvoir être testé sous d'autres versions ou OS de Linux.
 
 Le retour utilisateurs permettra de mettre à jour le tableau de compatibilité.
@@ -49,6 +33,22 @@ sudo mkdir /etc/wireguard
 Installer également le paquet qrencode
 ```Shell
 sudo apt install qrencode
+```
+#### Accès root
+Si on dispose d’un accès root, cela évite les commandes `sudo …`.
+
+La commande `sudo ./wgconf` utilisée ci-après peut être simplement remplacée par wgconf si on ajoute /etc/wireguard dans la variable PATH :
+
+Ajout temporaire :
+```Shell
+export PATH=$PATH:/etc/wireguard
+```
+Ajout définitif :
+```Shell
+# Aller dans le répertoire d'accueil :
+cd
+# puis ajouter à la fin du fichier .bashrc :
+export PATH=$PATH:/etc/wireguard
 ```
 
 ## Configuration Wireguard
