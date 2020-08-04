@@ -29,11 +29,11 @@ puis installer le paquet Wireguard :
 ```Shell
 sudo apt install wireguard
 ```
-Créer le répertoire de travail de Wireguard
+Créer le répertoire de travail de Wireguard :
 ```Shell
 sudo mkdir /etc/wireguard
 ```
-Installer également le paquet qrencode
+Installer également le paquet qrencode :
 ```Shell
 sudo apt install qrencode
 ```
