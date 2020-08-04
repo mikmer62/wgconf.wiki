@@ -24,6 +24,9 @@ En premier lieu, commencer par les commandes traditionnelles de mise à jour sys
 ```Shell
 sudo apt update
 sudo apt upgrade
+```
+puis installer le paquet Wireguard :
+```Shell
 sudo apt install wireguard
 ```
 Créer le répertoire de travail de Wireguard
