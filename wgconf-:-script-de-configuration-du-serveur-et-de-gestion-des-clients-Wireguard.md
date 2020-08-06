@@ -54,6 +54,23 @@ cd
 export PATH=$PATH:/etc/wireguard
 ```
 
+## Redirection des IPv4
+Il faut s’assurer que les IPv4 peuvent être redirigées vers le tunnel Wireguard.
+
+Modifier le fichier /etc/sysctl.conf et modifier la ligne pour enlever le # :
+
+```Shell
+#net.ipv4.ip_forward=1
+```
+doit être modifiée en
+```Shell
+net.ipv4.ip_forward=1
+```
+puis forcer la prise en compte de la modification :
+```Shell
+sudo sysctl -p
+```
+
 ## Configuration Wireguard
 Télécharger le script de configuration et de gestion des utilisateurs Wireguard (wgconf) dans /etc/wireguard
 ```Shell
