@@ -225,6 +225,7 @@ Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
 
 - [ ] Support IPv6
 - [ ] Vérification avec firewall
+- [ ] Vérification et support autres OS
 
 ## Auteur
 Michel MERCIER
