@@ -57,16 +57,16 @@ export PATH=$PATH:/etc/wireguard
 ## Redirection des IPv4
 Il faut s’assurer que les IPv4 peuvent être redirigées vers le tunnel Wireguard.
 
-Modifier le fichier /etc/sysctl.conf et modifier la ligne pour enlever le # :
+Modifier le fichier /etc/sysctl.conf et modifier la ligne pour enlever le # de début de ligne s'il est présent :
 
-```Shell
-#net.ipv4.ip_forward=1
-```
-doit être modifiée en
 ```Shell
 net.ipv4.ip_forward=1
 ```
-puis forcer la prise en compte de la modification :
+La modification peut être faite automatiquement avec la commande :
+```Shell
+perl -pi -e 's/#{1,}?net.ipv4.ip_forward ?= ?(0|1)/net.ipv4.ip_forward = 1/g' /etc/sysctl.conf
+```
+Dans les deux cas (modification manuelle ou automatique du fichier), forcer la prise en compte de la modification :
 ```Shell
 sudo sysctl -p
 ```
