@@ -214,11 +214,12 @@ Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
 
 ## Compatibilité
 
-| Système                 | ? |
-| ----------------------- | - |
-| Ubuntu 16.04            | :question: |
-| Ubuntu 18.04            | :question: |
-| Ubuntu 20.04            | :white_check_mark: |
+| Système                      | ? |
+| ---------------------------- | - |
+| Ubuntu 16.04                 | :question: |
+| Ubuntu 18.04                 | :question: |
+| Ubuntu 20.04 (Focal Fossa    | :white_check_mark: |
+| Raspbian 10 (Buster)         | :white_check_mark: |
 
 ## A faire
 
