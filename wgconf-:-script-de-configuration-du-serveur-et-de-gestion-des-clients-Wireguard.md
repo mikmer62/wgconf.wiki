@@ -64,7 +64,7 @@ net.ipv4.ip_forward=1
 ```
 La modification peut être faite automatiquement avec la commande :
 ```Shell
-perl -pi -e 's/#{1,}?net.ipv4.ip_forward ?= ?(0|1)/net.ipv4.ip_forward = 1/g' /etc/sysctl.conf
+sed -i -e 's/#{1,}?net.ipv4.ip_forward ?= ?(0|1)/net.ipv4.ip_forward = 1/g' /etc/sysctl.conf
 ```
 Dans les deux cas (modification manuelle ou automatique du fichier), forcer la prise en compte de la modification :
 ```Shell
