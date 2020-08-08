@@ -75,7 +75,7 @@ sudo sysctl -p
 Télécharger le script de configuration et de gestion des utilisateurs Wireguard (wgconf) dans /etc/wireguard
 ```Shell
 cd /etc/wireguard
-sudo curl -O https://raw.githubusercontent.com/mikmer62/wgconf/master/wgconf -H 'Cache-Control: no-cache'
+sudo wget https://raw.githubusercontent.com/mikmer62/wgconf/master/wgconf
 sudo chmod +x wgconf
 ```
 
