@@ -202,7 +202,7 @@ sudo./wgconf restart
 Cette option est toutefois superflue : le redémarrage du serveur est inclus dans les options `addcli` et `delcli`.
 
 
-## Suppression de la configuration complète
+## Suppression de la configuration complète (clients et serveur compris)
 wgconf permet enfin de supprimer tous les fichiers de configuration et d’arrêter le serveur Wireguard avec la commande :
 ```Shell
 sudo ./wgconf raz
