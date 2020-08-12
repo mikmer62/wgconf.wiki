@@ -5,11 +5,11 @@ Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
 ## Pré-requis
 Il faut :
 - disposer d'un petit serveur Linux et d'un accès fibre optique : c'est indispensable pour avoir un débit correct.
-- avoir un accès root (de préférence) ou au minimun un accès utilisateur permettant d'émettre des commandes sudo
+- avoir un accès root
 - avoir une adresse IPv4 fixe
-- avoir un accès root ou un utilisateur avec privilège sudo
+- ouvrir le port Wireguard sur votre box (par défaut 51820) pour le rediriger vers le serveur Linux qui héberge Wireguard
 
-Le script n'a été testé que sous Ubuntu 20.04, mais devrait pouvoir être testé sous d'autres versions ou OS de Linux.
+Le script fonctionne sous Ubuntu 20.04 et Raspbian, mais devrait pouvoir être testé sous d'autres versions ou OS de Linux.
 
 Le retour utilisateurs permettra de mettre à jour le tableau de compatibilité.
 
@@ -22,36 +22,21 @@ Les commandes d’installation de paquets ci-dessous doivent être adaptées pou
 
 En premier lieu, commencer par les commandes traditionnelles de mise à jour système :
 ```Shell
-sudo apt update
-sudo apt upgrade
+apt update
+apt upgrade
 ```
 puis installer le paquet Wireguard :
 ```Shell
-sudo apt install wireguard
+apt install wireguard
 ```
 Créer le répertoire de travail de Wireguard :
 ```Shell
-sudo mkdir /etc/wireguard
+mkdir /etc/wireguard
 ```
-Installer également le paquet qrencode :
+Installer également les paquets linux-headers et qrencode :
 ```Shell
-sudo apt install qrencode
-```
-#### Accès root
-Si on dispose d’un accès root, cela évite les commandes `sudo …`.
-
-La commande `sudo ./wgconf` utilisée ci-après peut être simplement remplacée par wgconf si on ajoute /etc/wireguard dans la variable PATH :
-
-Ajout temporaire :
-```Shell
-export PATH=$PATH:/etc/wireguard
-```
-Ajout définitif :
-```Shell
-# Aller dans le répertoire d'accueil :
-cd
-# puis ajouter à la fin du fichier .bashrc :
-export PATH=$PATH:/etc/wireguard
+apt install linux-headers
+apt install qrencode
 ```
 
 ## Redirection des IPv4
@@ -79,10 +64,23 @@ sudo wget https://raw.githubusercontent.com/mikmer62/wgconf/master/wgconf
 sudo chmod +x wgconf
 ```
 
+Ajouter /etc/wireguard dans la variable PATH :
+
+```Shell
+export PATH=$PATH:/etc/wireguard
+```
+Pour l’ajouter définitivement :
+```Shell
+# Aller dans le répertoire d'accueil :
+cd
+# puis ajouter à la fin du fichier .bashrc :
+export PATH=$PATH:/etc/wireguard
+```
+
 ## Utilisation wgconf
 Pour obtenir une aide sur les commandes, taper :
 ```Shell
-sudo ./wgconf ?
+wgconf ?
 USAGE
     wgconf <option> [<byip>] [nom_du_client]
     Le nom du client  ne doit pas contenir d'espace
@@ -105,7 +103,7 @@ Lors de la première utilisation, il faut initialiser les fichiers de configurat
 
 La commande d'initialisation est : 
 ```Shell
-sudo ./wgconf init
+wgconf init
 ```
 wgconf propose des valeurs par défaut pour chaque paramètre qu'il suffit normalement de valider. A l'issue de cette commande, seront créés dans le réperoire  `/etc/wireguard` :
 - les fichiers :
@@ -121,7 +119,7 @@ wgconf propose des valeurs par défaut pour chaque paramètre qu'il suffit norma
 ## Ajout d'un nouveau client
 Pour ajouter un nouveau client, il suffit de taper :
 ```Shell
-sudo ./wgconf addcli nom_du_client
+wgconf addcli nom_du_client
 ```
 Le nom du client ne doit pas contenir d’espace. Après la création du client, le qrcode du nouveau client s’affiche.
 
@@ -139,7 +137,7 @@ Le fichier `/etc/wireguard/wg0.conf` sera mis à jour avec le nouveau client.
 ## Suppression d'un client
 Il est possible de supprimer un client en tapant :
 ```Shell
-sudo ./wgconf delcli nom_du_client
+wgconf delcli nom_du_client
 ```
 Tous les fichiers associés (clés, configuration, qrcode) seront supprimés et l’adresse IP de ce client sera réutilisée pour un autre client.
 
@@ -148,18 +146,18 @@ Le client sera supprimé du fichier `/etc/wireguard/wg0.conf` et évidemment, le
 ## Liste des clients
 On peut obtenir la liste des clients gérés en tapant :
 ```Shell
-sudo ./wgconf listcli
+wgconf listcli
 ```
 ou
 ```Shell
-sudo ./wgconf listcli byip
+wgconf listcli byip
 ```
 La liste affiche le nom et l’adresse IP au sein du VPN des clients. Avec l’option “byip”, la liste est triée sur les adresses internes du VPN.
 
 ## Liste des clés privées et publiques
 On peut obtenir la liste des clés privées et publiques du serveur VPN (wgserver) et des clients en tapant :
 ```Shell
-sudo ./wgconf listkeys
+wgconf listkeys
 ```
 Attention, ces clés permettent d’effectuer le cryptage et ne doivent pas être révélées en dehors des qrcodes et des fichiers de configuration.
 
@@ -170,7 +168,7 @@ Pour mémoire, le fichier de configuration du client se trouve dans le répertoi
 ```
 Il est possible d’afficher le contenu de ce fichier en tapant :
 ```Shell
-sudo ./wgconf showcli nom_du_client
+wgconf showcli nom_du_client
 ```
 
 ## Affichage d’un qrcode client
@@ -180,7 +178,7 @@ Pour mémoire, le qrcode du client se trouve dans le répertoire qrcode :
 ```
 Il est possible de l’afficher à l’écran en tapant :
 ```Shell
-sudo ./wgconf showqrcode nom_du_client
+wgconf showqrcode nom_du_client
 ```
 
 ## Envoi des fichiers de configuration client par mail
@@ -188,7 +186,7 @@ Cette option nécessite que le package `mutt` soit installé et configuré.
 
 Pour envoyer les fichiers de configuration, taper :
 ```Shell
-sudo ./wgconf sendconf nom_du_client email@mail.fr
+wgconf sendconf nom_du_client email@mail.fr
 ```
 Le fichier nom_du_client.conf et le qrcode nom_du_client.jpg sont envoyés en pièces jointes à l'adresse mail spécifiée.
 
@@ -196,7 +194,7 @@ Le fichier nom_du_client.conf et le qrcode nom_du_client.jpg sont envoyés en pi
 ## Redémarrage du serveur Wireguard
 On peut redémarrer le serveur en tapant :
 ```Shell
-sudo./wgconf restart
+wgconf restart
 ```
 
 Cette option est toutefois superflue : le redémarrage du serveur est inclus dans les options `addcli` et `delcli`.
@@ -205,7 +203,7 @@ Cette option est toutefois superflue : le redémarrage du serveur est inclus dan
 ## Suppression de la configuration complète (clients et serveur compris)
 wgconf permet enfin de supprimer tous les fichiers de configuration et d’arrêter le serveur Wireguard avec la commande :
 ```Shell
-sudo ./wgconf raz
+wgconf raz
 ```
 Cette commande supprime définitivement le fichier de paramètres système et tous les fichiers clients. Elle arrête également Wireguard.
 
