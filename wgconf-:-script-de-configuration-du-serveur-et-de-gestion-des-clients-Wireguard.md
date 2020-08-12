@@ -74,7 +74,7 @@ Pour l’ajouter définitivement :
 # Aller dans le répertoire d'accueil :
 cd
 # puis ajouter à la fin du fichier .bashrc :
-export PATH=$PATH:/etc/wireguard
+PATH=$PATH:/etc/wireguard
 ```
 
 ## Utilisation wgconf
