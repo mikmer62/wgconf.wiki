@@ -49,19 +49,19 @@ net.ipv4.ip_forward=1
 ```
 La modification peut être faite automatiquement avec la commande :
 ```Shell
-sudo sed -i -r -e 's/#{1,}?net.ipv4.ip_forward ?= ?(0|1)/net.ipv4.ip_forward = 1/g' /etc/sysctl.conf
+sed -i -r -e 's/#{1,}?net.ipv4.ip_forward ?= ?(0|1)/net.ipv4.ip_forward = 1/g' /etc/sysctl.conf
 ```
 Dans les deux cas (modification manuelle ou automatique du fichier), forcer la prise en compte de la modification :
 ```Shell
-sudo sysctl -p
+sysctl -p
 ```
 
 ## Configuration Wireguard
 Télécharger le script de configuration et de gestion des utilisateurs Wireguard (wgconf) dans /etc/wireguard
 ```Shell
 cd /etc/wireguard
-sudo wget https://raw.githubusercontent.com/mikmer62/wgconf/master/wgconf
-sudo chmod +x wgconf
+wget https://raw.githubusercontent.com/mikmer62/wgconf/master/wgconf
+chmod +x wgconf
 ```
 
 Ajouter /etc/wireguard dans la variable PATH :
