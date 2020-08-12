@@ -56,6 +56,10 @@ cd
 # puis ajouter à la fin du fichier .bashrc :
 PATH=$PATH:/etc/wireguard
 ```
+Revenir dans le répertoire Wireguard :
+```
+cd /etc/wireguard
+```
 
 ## Utilisation wgconf
 Pour obtenir une aide sur les commandes, taper :
