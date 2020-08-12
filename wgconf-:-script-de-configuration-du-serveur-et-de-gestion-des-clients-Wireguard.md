@@ -25,35 +25,15 @@ En premier lieu, commencer par les commandes traditionnelles de mise à jour sys
 apt update
 apt upgrade
 ```
-puis installer le paquet Wireguard :
+puis installer les paquets linux-headers, qrencode et Wireguard :
 ```Shell
+apt install linux-headers
+apt install qrencode
 apt install wireguard
 ```
 Créer le répertoire de travail de Wireguard :
 ```Shell
 mkdir /etc/wireguard
-```
-Installer également les paquets linux-headers et qrencode :
-```Shell
-apt install linux-headers
-apt install qrencode
-```
-
-## Redirection des IPv4
-Il faut s’assurer que les IPv4 peuvent être redirigées vers le tunnel Wireguard.
-
-Modifier le fichier /etc/sysctl.conf et modifier la ligne pour enlever le # de début de ligne s'il est présent :
-
-```Shell
-net.ipv4.ip_forward=1
-```
-La modification peut être faite automatiquement avec la commande :
-```Shell
-sed -i -r -e 's/#{1,}?net.ipv4.ip_forward ?= ?(0|1)/net.ipv4.ip_forward = 1/g' /etc/sysctl.conf
-```
-Dans les deux cas (modification manuelle ou automatique du fichier), forcer la prise en compte de la modification :
-```Shell
-sysctl -p
 ```
 
 ## Configuration Wireguard
