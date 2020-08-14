@@ -81,6 +81,7 @@ OPTIONS
     stop                          : Arrête le serveur Wireguard
     restart                       : Redémarre le serveur Wireguard
     raz                           : Supprime tous les clients et la configuration
+    autoupdate                    : Mise à jour automatique du script
 ```
 
 ## Initialisation
@@ -195,11 +196,18 @@ Cette option est toutefois superflue : le redémarrage du serveur est inclus dan
 
 
 ## Suppression de la configuration complète (clients et serveur compris)
-wgconf permet enfin de supprimer tous les fichiers de configuration et d’arrêter le serveur Wireguard avec la commande :
+wgconf permet de supprimer tous les fichiers de configuration et d’arrêter le serveur Wireguard avec la commande :
 ```Shell
 wgconf raz
 ```
-Cette commande supprime définitivement le fichier de paramètres système et tous les fichiers clients. Elle arrête également Wireguard.
+Cette commande **supprime définitivement le fichier de paramètres système et tous les fichiers clients**. Elle arrête également Wireguard.
+
+## Mise à jour du script
+wgconf permet de se mettre automatiquement à jour :
+```Shell
+wgconf autoupdate
+```
+
 
 ## Source du script
 Accéder au source du script : [wgconf](https://github.com/mikmer62/wgconf)
