@@ -78,6 +78,7 @@ OPTIONS
     showcli nom_du_client         : Affiche le fichier de configuration du client
     showqrcode nom_du_client      : Affiche le qrcode du client
     sendconf nom_du_client email  : Envoie les fichiers de configuration à l'adresse email
+    stop                          : Arrête le serveur Wireguard
     restart                       : Redémarre le serveur Wireguard
     raz                           : Supprime tous les clients et la configuration
 ```
@@ -175,8 +176,17 @@ wgconf sendconf nom_du_client email@mail.fr
 Le fichier nom_du_client.conf et le qrcode nom_du_client.jpg sont envoyés en pièces jointes à l'adresse mail spécifiée.
 
 
-## Redémarrage du serveur Wireguard
-On peut redémarrer le serveur en tapant :
+## Arrêt du VPN Wireguard
+On peut redémarrer le VPN en tapant :
+```Shell
+wgconf stop
+```
+
+Cette option n'a normalement pas à être utilisée.
+
+
+## Redémarrage du VPN Wireguard
+On peut redémarrer le VPN en tapant :
 ```Shell
 wgconf restart
 ```
