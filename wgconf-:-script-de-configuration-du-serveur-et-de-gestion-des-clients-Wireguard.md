@@ -77,7 +77,8 @@ OPTIONS
     listkeys                      : Affiche la liste des clé publiques et privées
     showcli nom_du_client         : Affiche le fichier de configuration du client
     showqrcode nom_du_client      : Affiche le qrcode du client
-    sendconf nom_du_client email  : Envoie les fichiers de configuration à l'adresse email
+    sendconf nom_du_client email  : Envoie les fichiers de configuration à l'adresse email avec sendmail
+    sendconf2 nom_du_client email : Envoie les fichiers de configuration à l'adresse email avec mutt
     stop                          : Arrête le serveur Wireguard
     restart                       : Redémarre le serveur Wireguard
     raz                           : Supprime tous les clients et la configuration
