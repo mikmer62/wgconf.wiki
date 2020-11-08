@@ -77,8 +77,8 @@ OPTIONS
     listkeys                      : Affiche la liste des clé publiques et privées
     showcli nom_du_client         : Affiche le fichier de configuration du client
     showqrcode nom_du_client      : Affiche le qrcode du client
-    sendconf nom_du_client email  : Envoie les fichiers de configuration à l'adresse email avec sendmail
-    sendconf2 nom_du_client email : Envoie les fichiers de configuration à l'adresse email avec mutt
+    sendmail nom_du_client email  : Envoie les fichiers de configuration à l'adresse email avec sendmail
+    mutt nom_du_client email      : Envoie les fichiers de configuration à l'adresse email avec mutt
     stop                          : Arrête le serveur Wireguard
     restart                       : Redémarre le serveur Wireguard
     raz                           : Supprime tous les clients et la configuration
@@ -169,11 +169,13 @@ wgconf showqrcode nom_du_client
 ```
 
 ## Envoi des fichiers de configuration client par mail
-Cette option nécessite que le package `mutt` soit installé et configuré.
+Cette option nécessite que les packages `postfix`et `uuenview` soient installés et configurés ou que le package `mutt` soit installé et configuré.
 
 Pour envoyer les fichiers de configuration, taper :
 ```Shell
-wgconf sendconf nom_du_client email@mail.fr
+wgconf sendmail nom_du_client email@mail.fr
+ou
+wgconf mutt nom_du_client email@mail.fr
 ```
 Le fichier nom_du_client.conf et le qrcode nom_du_client.jpg sont envoyés en pièces jointes à l'adresse mail spécifiée.
 
