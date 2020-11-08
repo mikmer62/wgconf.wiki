@@ -169,7 +169,7 @@ wgconf showqrcode nom_du_client
 ```
 
 ## Envoi des fichiers de configuration client par mail
-Cette option nécessite que les packages `postfix`et `uuenview` soient installés et configurés ou que le package `mutt` soit installé et configuré.
+Cette option nécessite que les packages `postfix`et `uudeview` soient installés et configurés ou que le package `mutt` soit installé et configuré.
 
 Pour envoyer les fichiers de configuration, taper :
 ```Shell
